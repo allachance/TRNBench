@@ -11,8 +11,8 @@ REPS = 3
 TIMEOUT_S = 7200
 
 DECK_SETTINGS = {
-    "fast": SimulationSettings(keep_awake=True, poll_ms=10, watch_log=False, watch_tmp=False, severity="Fatal"),
-    "graph": SimulationSettings(keep_awake=True, poll_ms=100, watch_log=False, watch_tmp=False, severity="Fatal"),
-    "io": SimulationSettings(keep_awake=True, poll_ms=100, watch_log=False, watch_tmp=False, severity="Fatal"),
-    "normal": SimulationSettings(keep_awake=True, poll_ms=100, watch_log=False, watch_tmp=False, severity="Fatal"),
+    "basic": SimulationSettings(keep_awake=True, poll_ms=10, watch_log=False, watch_tmp=False, severity="Fatal"),
+    "empty": SimulationSettings(keep_awake=True, poll_ms=10, watch_log=False, watch_tmp=False, severity="Fatal"),
+    "plot": SimulationSettings(keep_awake=True, poll_ms=10, watch_log=False, watch_tmp=False, severity="Fatal"),
+    "printer": SimulationSettings(keep_awake=True, poll_ms=10, watch_log=False, watch_tmp=False, severity="Fatal"),
 }

@@ -1,0 +1,88 @@
+VERSION 18
+
+CONSTANTS 3
+START=0
+STOP=50000
+STEP=1
+SIMULATION 	 START	 STOP	 STEP
+TOLERANCES 0.001 0.001
+LIMITS 30 30 30
+DFQ 1
+WIDTH 80
+NOLIST
+
+SOLVER 0 1 1
+NAN_CHECK 0
+OVERWRITE_CHECK 0
+TIME_REPORT 0
+EQSOLVER 0
+*$USER_CONSTANTS
+*$USER_CONSTANTS_END
+
+EQUATIONS 1
+Tin = 20 + 5*SIN(TIME/10)
+
+UNIT 2 TYPE 146	 Fan
+PARAMETERS 5
+1		! 1 Humidity mode
+234.0		! 2 Rated volumetric flow rate [l/s]
+360.0		! 3 Rated power [kJ/h]
+0.9		! 4 Motor efficiency
+0.0		! 5 Motor heat loss fraction
+INPUTS 7
+Tin		! 1 Inlet temperature
+0,0		! 2 Inlet humidity ratio
+0,0		! 3 Inlet relative humidity (unused)
+0,0		! 4 Inlet flow rate
+0,0		! 5 Inlet pressure
+0,0		! 6 Control signal
+0,0		! 7 Pressure increase
+*** INITIAL INPUT VALUES
+20.0 0.008 50.0 1000.0 1.0 1.0 0.0
+
+UNIT 3 TYPE 139	 Furnace
+PARAMETERS 5
+1		! 1 Humidity mode
+20000		! 2 Maximum heating rate [kJ/h]
+1.0		! 3 Heater efficiency
+1000		! 4 Air flow rate [kg/h]
+360		! 5 Blower power [kJ/h]
+INPUTS 7
+2,1		! 1 Inlet temperature
+2,2		! 2 Inlet humidity ratio
+0,0		! 3 Inlet relative humidity (unused)
+2,4		! 4 Inlet flow rate
+2,5		! 5 Inlet pressure
+0,0		! 6 Heater control signal
+0,0		! 7 Fan control signal
+*** INITIAL INPUT VALUES
+20.0 0.008 50.0 1000.0 1.0 1.0 1.0
+
+UNIT 4 TYPE 31	 Duct
+PARAMETERS 6
+0.3		! 1 Inside diameter [m]
+10.0		! 2 Length [m]
+3.0		! 3 Loss coefficient [kJ/h.m2.K]
+1.2		! 4 Air density [kg/m3]
+1.007		! 5 Air specific heat [kJ/kg.K]
+20.0		! 6 Initial temperature [C]
+INPUTS 3
+3,1		! 1 Inlet temperature
+3,4		! 2 Inlet flow rate
+0,0		! 3 Environment temperature
+*** INITIAL INPUT VALUES
+20.0 1000.0 10.0
+
+UNIT 5 TYPE 33	 Psychrometrics
+PARAMETERS 3
+4		! 1 Mode: dry bulb and humidity ratio
+1		! 2 Calculate wet bulb
+2		! 3 Error mode
+INPUTS 3
+4,1		! 1 Dry bulb temperature
+3,2		! 2 Humidity ratio
+3,5		! 3 Pressure
+*** INITIAL INPUT VALUES
+20.0 0.008 1.0
+
+END

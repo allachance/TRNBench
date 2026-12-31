@@ -17,7 +17,7 @@ from trnbench.settings import DECK_SETTINGS
 
 def row(n, elapsed=""):
     """Make a CSV row as read back from disk, with every value a string."""
-    return {"deck": "fast", "n": str(n), "elapsed_s": str(elapsed)}
+    return {"deck": "empty", "n": str(n), "elapsed_s": str(elapsed)}
 
 
 def sim(*, succeeded=True, fatals=0, logs=(), submitted_at=None, finished_at=None):
@@ -47,7 +47,7 @@ def test_readme_rows_have_a_cell_per_count():
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         print_readme_rows(rows)
-    assert out.getvalue() == "\n### fast\n\n| CPU X | 4/8 | 1.50 s | failed |  |  |  |  |  |\n"
+    assert out.getvalue() == "\n### empty\n\n| CPU X | 4/8 | 1.50 s | failed |  |  |  |  |  |\n"
     with contextlib.redirect_stdout(out):
         print_readme_rows([])  # A run with nothing recorded prints nothing instead of crashing.
 
@@ -110,7 +110,7 @@ def run_bench():
     try:
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
             out = Path(tmp) / "new" / "r.csv"
-            bench.main(counts=[1, 2], reps=2, decks=["fast"], out=out)
+            bench.main(counts=[1, 2], reps=2, decks=["empty"], out=out)
             return calls, warmups, read_rows(out)
     finally:
         bench.run_batch, bench.warmup = real, real_warmup
@@ -119,7 +119,7 @@ def run_bench():
 def test_run_does_every_batch():
     """Every rep, deck and count runs once and is saved."""
     calls, _, rows = run_bench()
-    assert calls == [("fast", 1), ("fast", 2)] * 2
+    assert calls == [("empty", 1), ("empty", 2)] * 2
     assert len(rows) == 4
 
 
@@ -134,7 +134,7 @@ def test_run_ignores_an_earlier_default_results_file():
             old = Path(tmp) / "results" / f"{bench.machine_info()['host']}-old.csv"
             old.parent.mkdir()
             old.write_text("old")
-            bench.main(counts=[1], reps=1, decks=["fast"])
+            bench.main(counts=[1], reps=1, decks=["empty"])
             assert old.read_text() == "old"
             [new] = set(old.parent.glob("*.csv")) - {old}
             assert len(read_rows(new)) == 1
@@ -148,7 +148,7 @@ def test_existing_out_is_refused_and_left_alone():
         out = Path(tmp) / "r.csv"
         out.write_text("old")
         try:
-            bench.main(counts=[1], reps=1, decks=["fast"], out=out)
+            bench.main(counts=[1], reps=1, decks=["empty"], out=out)
         except FileExistsError:
             assert out.read_text() == "old"
         else:
@@ -158,7 +158,7 @@ def test_existing_out_is_refused_and_left_alone():
 def test_warmup_runs_once():
     """Warmup happens once per run, not once per repeat."""
     _, warmups, _ = run_bench()
-    assert [[deck.stem for deck in decks] for decks in warmups] == [["fast"]]
+    assert [[deck.stem for deck in decks] for decks in warmups] == [["empty"]]
 
 
 def test_failed_batches_have_no_time():
